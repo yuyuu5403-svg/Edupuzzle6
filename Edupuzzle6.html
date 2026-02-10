@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EduPuzzle Kelompok 4 XA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            touch-action: manipulation; /* Mencegah zoom saat double tap di Chrome */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .heading-font { font-family: 'Fredoka', sans-serif; }
+
+        /* Animasi mengambang agar tidak polos */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        /* Efek klik tombol */
+        .btn-active:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        /* Scrollbar custom */
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div id="app" class="min-h-screen flex flex-col">
+        
+        <!-- HEADER -->
+        <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-50 shadow-sm">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-600 text-white w-8 h-8 flex items-center justify-center rounded-lg font-bold">4</div>
+                    <h1 class="heading-font font-bold text-indigo-600">EduPuzzle XA</h1>
+                </div>
+                <div id="score-box" class="hidden bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100 font-bold text-indigo-600 text-sm">
+                    Skor: <span id="val-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow p-4 md:p-6 max-w-4xl mx-auto w-full">
+
+            <!-- 1. HALAMAN ANGGOTA (INTRO) -->
+            <section id="view-intro" class="view space-y-6 text-center py-6">
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100">
+                    <div class="text-6xl mb-4 animate-float">👨‍💻</div>
+                    <h2 class="heading-font text-2xl font-bold">Kelompok 4 - Kelas XA</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-6 text-left">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">1. Nurul Amira</div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">2. Elda Safitri</div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">3. Riska Rahmadanti</div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">4. Tya Ramadhani</div>
+                    </div>
+                    <button onclick="changeView('home')" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold text-lg btn-active shadow-lg shadow-indigo-200">
+                        Masuk Ke Aplikasi
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 2. HALAMAN MENU UTAMA -->
+            <section id="view-home" class="view hidden space-y-6">
+                <div class="text-center">
+                    <h2 class="heading-font text-2xl font-bold">Pilih Pelajaran</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="pickSubject('biologi')" class="bg-white p-6 rounded-3xl shadow-md text-center cursor-pointer border-2 border-transparent hover:border-red-400 btn-active">
+                        <div class="text-5xl mb-3 animate-float">🫀</div>
+                        <h3 class="font-bold">Biologi</h3>
+                        <span class="text-[10px] bg-red-100 text-red-600 px-2 py-1 rounded-full font-bold">120 POIN</span>
+                    </div>
+                    <div onclick="pickSubject('informatika')" class="bg-white p-6 rounded-3xl shadow-md text-center cursor-pointer border-2 border-transparent hover:border-blue-400 btn-active">
+                        <div class="text-5xl mb-3 animate-float" style="animation-delay: 0.5s">💻</div>
+                        <h3 class="font-bold">Informatika</h3>
+                        <span class="text-[10px] bg-blue-100 text-blue-600 px-2 py-1 rounded-full font-bold">80 POIN</span>
+                    </div>
+                    <div onclick="pickSubject('geografi')" class="bg-white p-6 rounded-3xl shadow-md text-center cursor-pointer border-2 border-transparent hover:border-green-400 btn-active">
+                        <div class="text-5xl mb-3 animate-float" style="animation-delay: 1s">🌍</div>
+                        <h3 class="font-bold">Geografi</h3>
+                        <span class="text-[10px] bg-green-100 text-green-600 px-2 py-1 rounded-full font-bold">100 POIN</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. HALAMAN MATERI LENGKAP -->
+            <section id="view-material" class="view hidden">
+                <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden border border-slate-100">
+                    <div id="mat-head" class="p-6 text-white font-bold text-xl flex justify-between">
+                        <span id="mat-label">Materi</span>
+                        <span id="mat-emoji"></span>
+                    </div>
+                    <div class="p-6">
+                        <div id="mat-text" class="custom-scroll overflow-y-auto max-h-[40vh] space-y-4 text-slate-600"></div>
+                        <button onclick="startQuiz()" class="w-full mt-6 bg-indigo-600 text-white py-4 rounded-2xl font-bold btn-active shadow-lg">
+                            Mulai Kuis Sekarang
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HALAMAN GAME -->
+            <section id="view-game" class="view hidden">
+                <div class="max-w-md mx-auto">
+                    <div class="bg-white p-3 rounded-xl shadow-sm mb-4 flex justify-between items-center text-[10px] font-bold text-slate-400">
+                        <div id="dot-wrap" class="flex gap-1.5"></div>
+                        <span id="q-num">1/10</span>
+                    </div>
+                    <div id="quiz-container" class="bg-white p-6 rounded-[2rem] shadow-xl text-center min-h-[350px] flex flex-col justify-center"></div>
+                </div>
+            </section>
+
+            <!-- 5. HALAMAN SKOR -->
+            <section id="view-result" class="view hidden text-center">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl border-t-8 border-indigo-600">
+                    <div class="text-6xl mb-4">⭐</div>
+                    <h2 class="heading-font text-2xl font-bold">Selesai!</h2>
+                    <div class="my-6 bg-slate-50 p-6 rounded-2xl">
+                        <p class="text-xs font-bold text-slate-400 uppercase">Skor Kelompok 4</p>
+                        <p id="total-score" class="text-6xl font-black text-indigo-600">0</p>
+                    </div>
+                    <button onclick="location.reload()" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold btn-active">Main Lagi</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- NOTIFIKASI -->
+    <div id="notif" class="fixed top-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full text-white font-bold opacity-0 transition-all z-[100] pointer-events-none"></div>
+
+    <script>
+        const contentData = {
+            biologi: {
+                label: "Biologi: Struktur Organ", emoji: "🫀", color: "bg-red-500", max: 120,
+                info: "<b>1. Jantung:</b> Memompa darah ke seluruh tubuh.<br><b>2. Paru-Paru:</b> Tempat pertukaran Oksigen (O2) dan Karbondioksida (CO2).<br><b>3. Otak:</b> Pusat kendali semua aktivitas tubuh dan pikiran.<br><b>4. Ginjal:</b> Menyaring racun dan limbah dari darah.",
+                questions: [
+                    { t:'pg', q:"Organ yang memompa darah adalah?", a:"Jantung", o:["Paru-paru","Jantung","Hati","Ginjal"] },
+                    { t:'pg', q:"Dimana pertukaran O2 terjadi?", a:"Paru-paru", o:["Paru-paru","Jantung","Lambung","Otak"] },
+                    { t:'pg', q:"Pusat kendali tubuh adalah?", a:"Otak", o:["Saraf","Otak","Kulit","Mata"] },
+                    { t:'pg', q:"Fungsi utama Ginjal?", a:"Saring Darah", o:["Saring Darah","Pompa Darah","Napas","Gerak"] },
+                    { t:'pg', q:"Organ pencerna protein utama?", a:"Lambung", o:["Hati","Usus","Lambung","Jantung"] },
+                    { t:'pz', q:"Pilih gambar JANTUNG!", a:"🫀", o:["🫀","🧠","🫁","🥣"] },
+                    { t:'pz', q:"Pilih gambar OTAK!", a:"🧠", o:["👁️","🧠","🫀","🦷"] },
+                    { t:'pz', q:"Pilih gambar PARU-PARU!", a:"🫁", o:["🫁","🥣","👂","🦴"] },
+                    { t:'pz', q:"Pilih gambar MATA!", a:"👁️", o:["👃","👅","👁️","👂"] },
+                    { t:'pz', q:"Pilih gambar GINJAL (Ikon Wadah)!", a:"🥣", o:["🥣","🧠","🦴","🦷"] }
+                ]
+            },
+            informatika: {
+                label: "Informatika: Algoritma", emoji: "💻", color: "bg-blue-500", max: 80,
+                info: "<b>1. Terminator (Oval):</b> Simbol Mulai atau Selesai.<br><b>2. Proses (Kotak):</b> Simbol untuk langkah kerja atau hitungan.<br><b>3. Decision (Ketupat):</b> Simbol untuk pilihan Ya atau Tidak.<br><b>4. Algoritma:</b> Urutan langkah logis menyelesaikan masalah.",
+                questions: [
+                    { t:'pg', q:"Simbol oval di flowchart?", a:"Terminator", o:["Proses","Terminator","Output","Data"] },
+                    { t:'pg', q:"Simbol belah ketupat?", a:"Keputusan", o:["Keputusan","Mulai","Selesai","Input"] },
+                    { t:'pg', q:"Langkah logis berurutan?", a:"Algoritma", o:["Data","Algoritma","Hardware","Software"] },
+                    { t:'pg', q:"Simbol persegi panjang?", a:"Proses", o:["Input","Proses","Decision","Mulai"] },
+                    { t:'pg', q:"Pengulangan perintah disebut?", a:"Looping", o:["Searching","Looping","Sorting","Debugging"] },
+                    { t:'pz', q:"Simbol MULAI (Green)?", a:"🟢", o:["🟢","🟦","🔶","📁"] },
+                    { t:'pz', q:"Simbol PROSES (Blue)?", a:"🟦", o:["📁","🟦","🟢","🔶"] },
+                    { t:'pz', q:"Simbol KEPUTUSAN (Orange)?", a:"🔶", o:["🟢","📁","🟦","🔶"] },
+                    { t:'pz', q:"Ikon KOMPUTER?", a:"💻", o:["💻","🖱️","💾","📻"] },
+                    { t:'pz', q:"Ikon INPUT DATA (Folder)?", a:"📁", o:["📁","🖱️","💻","🟢"] }
+                ]
+            },
+            geografi: {
+                label: "Geografi: Benua Dunia", emoji: "🌍", color: "bg-green-500", max: 100,
+                info: "<b>1. Asia:</b> Benua terbesar di dunia.<br><b>2. Afrika:</b> Dikenal dengan sebutan Benua Hitam.<br><b>3. Amerika:</b> Benua yang memiliki Hutan Amazon.<br><b>4. Eropa:</b> Benua yang terkenal dengan sejarah kerajaannya.",
+                questions: [
+                    { t:'pg', q:"Benua terluas di dunia?", a:"Asia", o:["Afrika","Asia","Amerika","Eropa"] },
+                    { t:'pg', q:"Amazon ada di benua?", a:"Amerika", o:["Eropa","Amerika","Asia","Afrika"] },
+                    { t:'pg', q:"Gurun Sahara ada di benua?", a:"Afrika", o:["Afrika","Asia","Eropa","Amerika"] },
+                    { t:'pg', q:"Negara Kanguru ada di benua?", a:"Australia", o:["Asia","Eropa","Australia","Amerika"] },
+                    { t:'pg', q:"Gunung Everest ada di benua?", a:"Asia", o:["Asia","Amerika","Afrika","Eropa"] },
+                    { t:'pz', q:"Ikon Tradisional ASIA!", a:"🏯", o:["🏯","🦁","🏰","🗽"] },
+                    { t:'pz', q:"Ikon Hewan AFRIKA!", a:"🦁", o:["🏯","🦁","🏰","🗽"] },
+                    { t:'pz', q:"Ikon Kastil EROPA!", a:"🏰", o:["🏯","🦁","🏰","🗽"] },
+                    { t:'pz', q:"Ikon Liberty AMERIKA!", a:"🗽", o:["🏯","🦁","🏰","🗽"] },
+                    { t:'pz', q:"Ikon Khas AUSTRALIA!", a:"🦘", o:["🦘","🐧","🐼","🐪"] }
+                ]
+            }
+        };
+
+        let currentSub = '';
+        let quizItems = [];
+        let qIdx = 0;
+        let scoreVal = 0;
+        let lastTap = 0;
+
+        // Fungsi navigasi view yang dipastikan jalan di Chrome
+        function changeView(id) {
+            const views = document.getElementsByClassName('view');
+            for(let v of views) v.classList.add('hidden');
+            document.getElementById('view-' + id).classList.remove('hidden');
+            document.getElementById('score-box').classList.toggle('hidden', id !== 'game');
+            window.scrollTo(0,0);
+        }
+
+        function pickSubject(k) {
+            currentSub = k;
+            const s = contentData[k];
+            document.getElementById('mat-head').className = "p-6 text-white font-bold text-xl flex justify-between " + s.color;
+            document.getElementById('mat-label').innerText = s.label;
+            document.getElementById('mat-emoji').innerText = s.emoji;
+            document.getElementById('mat-text').innerHTML = s.info;
+            changeView('material');
+        }
+
+        function startQuiz() {
+            quizItems = [...contentData[currentSub].questions].sort(() => Math.random() - 0.5);
+            qIdx = 0;
+            scoreVal = 0;
+            updateScore();
+            renderDots();
+            renderQuestion();
+            changeView('game');
+        }
+
+        function renderDots() {
+            const wrap = document.getElementById('dot-wrap');
+            wrap.innerHTML = '';
+            for(let i=0; i<10; i++) {
+                const d = document.createElement('div');
+                d.className = "w-2 h-2 rounded-full bg-slate-200";
+                d.id = 'd-' + i;
+                wrap.appendChild(d);
+            }
+        }
+
+        function renderQuestion() {
+            const item = quizItems[qIdx];
+            const container = document.getElementById('quiz-container');
+            document.getElementById('q-num').innerText = (qIdx + 1) + " / 10";
+            document.getElementById('d-' + qIdx).className = "w-2 h-2 rounded-full bg-indigo-500 scale-125";
+
+            if(item.t === 'pg') {
+                container.innerHTML = `
+                    <h3 class="text-lg font-bold mb-6">${item.q}</h3>
+                    <div class="grid gap-3">
+                        ${item.o.map(o => `<button onclick="check('${o}')" class="p-4 border-2 border-slate-100 rounded-2xl font-semibold hover:bg-indigo-50 btn-active">${o}</button>`).join('')}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <h3 class="text-lg font-bold mb-6">${item.q}</h3>
+                    <div class="grid grid-cols-2 gap-4 max-w-[280px] mx-auto">
+                        ${item.o.map(i => `<div onclick="handleTap(this, '${i}')" class="aspect-square bg-slate-50 border-4 border-slate-100 rounded-3xl flex items-center justify-center text-5xl cursor-pointer btn-active">${i}</div>`).join('')}
+                    </div>
+                    <p class="mt-4 text-[10px] text-slate-400 font-bold uppercase">Tap sekali lalu tunggu / Double Tap</p>
+                `;
+            }
+        }
+
+        function handleTap(el, v) {
+            const now = Date.now();
+            document.querySelectorAll('#quiz-container div').forEach(d => d.style.borderColor = "#f1f5f9");
+            el.style.borderColor = "#6366f1";
+            
+            if(now - lastTap < 300) {
+                check(v);
+            } else {
+                setTimeout(() => {
+                    if(Date.now() - lastTap >= 400 && el.style.borderColor === "rgb(99, 102, 241)") check(v);
+                }, 500);
+            }
+            lastTap = now;
+        }
+
+        function check(choice) {
+            const item = quizItems[qIdx];
+            const correct = choice === item.a;
+            if(correct) {
+                scoreVal += (contentData[currentSub].max / 10);
+                showNotif("BENAR! ✨", "bg-green-500");
+            } else {
+                showNotif("SALAH! ❌", "bg-red-500");
+            }
+            updateScore();
+            qIdx++;
+            setTimeout(() => { if(qIdx < 10) renderQuestion(); else finishQuiz(); }, 600);
+        }
+
+        function showNotif(m, c) {
+            const n = document.getElementById('notif');
+            n.innerText = m;
+            n.className = `fixed top-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full text-white font-bold transition-all z-[100] ${c}`;
+            n.style.opacity = "1";
+            setTimeout(() => n.style.opacity = "0", 800);
+        }
+
+        function updateScore() {
+            document.getElementById('val-score').innerText = Math.round(scoreVal);
+        }
+
+        function finishQuiz() {
+            changeView('result');
+            document.getElementById('total-score').innerText = Math.round(scoreVal);
+        }
+
+        // Support Panah Keyboard (Laptop)
+        window.onkeydown = (e) => {
+            const item = quizItems[qIdx]; if(!item) return;
+            let i = -1;
+            if(e.key === "ArrowLeft") i = 0; if(e.key === "ArrowUp") i = 1; 
+            if(e.key === "ArrowDown") i = 2; if(e.key === "ArrowRight") i = 3;
+            if(i !== -1 && item.o[i]) check(item.o[i]);
+        };
+    </script>
+</body>
+</html>
+
